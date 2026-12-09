@@ -1,0 +1,80 @@
+@import 'tailwindcss';
+
+/* 최종본 시안의 색·폰트·그림자·움직임 (Tailwind 테마 토큰) */
+@theme {
+  --color-g: #0c8c61;
+  --color-gs: #e8f5ee;
+  --color-gs2: #f3faf6;
+  --color-g-line: #cdebdc;
+  --color-mint-ink: #0a6b4b;
+  --color-ink: #111816;
+  --color-sub: #4b5652;
+  --color-line: #e5e9e7;
+  --color-hair: #eef1ef;
+  --color-bd: #dce1de;
+  --color-bg: #f6f7f6;
+  --color-mute: #f1f3f2;
+  --color-dim: #9aa49f;
+  --color-pend: #6b7571;
+  --color-strike: #7c8682;
+  --color-off: #c9d3ce;
+  --color-lemon: #fff1b8;
+  --color-lemon-s: #fff8d9;
+  --color-lemon-ink: #7a5c00;
+  --color-lemon-deep: #5c4500;
+  --color-red-s: #fdecec;
+  --color-red-ink: #b42318;
+
+  --font-sans: 'Noto Sans KR', sans-serif;
+  --font-outfit: 'Outfit', sans-serif;
+
+  --shadow-card: 0 1px 2px rgba(17, 24, 22, 0.05), 0 8px 24px rgba(17, 24, 22, 0.05);
+  --shadow-tab: 0 1px 3px rgba(17, 24, 22, 0.14);
+  --shadow-stage: 0 10px 40px rgba(17, 24, 22, 0.12);
+
+  --animate-fade: fade 0.25s ease;
+  --animate-toast: toast 2.6s ease forwards;
+  --animate-splash: splash 2.3s ease forwards;
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes toast {
+    0% {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    10%,
+    85% {
+      opacity: 1;
+      transform: none;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes splash {
+    from {
+      width: 0;
+    }
+    to {
+      width: 100%;
+    }
+  }
+}
+
+@layer base {
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
