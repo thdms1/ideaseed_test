@@ -127,9 +127,9 @@ export function TopSteps({ cur }: { cur: number }) {
       <span className={LOGO}>IDEA SEED</span>
       <nav aria-label="진행 단계 · 지난 단계를 누르면 돌아가요" className="mx-auto flex max-w-[600px] flex-1 gap-1.5">
         {s.s1Added && (
-          <button className={cx(stepCls, doneCls, 'flex-[0.6]')} onClick={() => toast('S1 관심 탐색은 이번 데모에 없어요')}>
+          <button className={cx(stepCls, doneCls, 'flex-[0.6]')} onClick={() => toast('관심 탐색은 이번 시연에 없어요')}>
             <i className="block h-1 w-full rounded-[9px] bg-[repeating-linear-gradient(90deg,#0C8C61_0_4px,transparent_4px_7px)]" />
-            + S1
+            + 관심 탐색
           </button>
         )}
         {STEPS.map((st, i) => {
@@ -147,7 +147,7 @@ export function TopSteps({ cur }: { cur: number }) {
               {(i < cur ? '✓ ' : '') + st}
               {done && (
                 <span className="absolute top-[30px] -left-1.5 z-[5] hidden rounded-[10px] bg-ink px-3 py-2 text-[13px] font-semibold whitespace-nowrap text-white group-hover:block">
-                  눌러서 {st.split(' ')[0]}로 돌아가기
+                  눌러서 ‘{st}’(으)로 돌아가기
                 </span>
               )}
             </button>
@@ -262,11 +262,46 @@ export function Side({
 }) {
   return (
     <aside className={cx(SIDE, 'w-[340px] gap-3.5 p-4')}>
+      <Trail />
       <Tabs items={items} value={value} onChange={onChange} />
       <div key={value} className="flex min-h-0 animate-fade flex-col">
         {children}
       </div>
     </aside>
+  )
+}
+
+/** 서비스 핵심 가치: 내 생각 정리 → 기준으로 직접 판단 → 결과물 구체화가 쌓이는 모습 */
+export const VALUES = [
+  { n: '1', t: '생각 정리', d: '흐릿한 불편을 내 말로 또렷한 질문으로' },
+  { n: '2', t: '기준으로 직접 판단', d: '5가지 기준에 내가 점수를 매기고 골라요' },
+  { n: '3', t: '결과물로 구체화', d: '기능 · 검증 계획까지 기획 카드 한 장으로' },
+]
+export function Trail() {
+  const { s } = useApp()
+  const rows = [
+    { done: s.reached >= 1, v: s.reached >= 1 ? s.s2Sum.hmw : '지금 정리하는 중' },
+    { done: s.reached >= 3, v: s.reached >= 3 ? '동선 기반 추천 · 내가 고름' : s.reached === 2 ? '지금 점수 매기는 중' : '아직 고르기 전' },
+    { done: s.reached >= 4, v: s.reached >= 3 ? `구체화 항목 ${Math.min(s.s5Idx, 6)} / 6 채움` : '아직 시작 전' },
+  ]
+  return (
+    <div className="flex flex-col gap-1.5 rounded-2xl bg-bg px-3.5 py-3">
+      <span className="text-[12px] font-bold text-sub">지금까지 내가 만든 것</span>
+      {VALUES.map((x, i) => (
+        <div key={x.n} className="flex items-center gap-2 text-[13px]">
+          <i
+            className={cx(
+              'flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full font-outfit text-[11px] font-bold not-italic',
+              rows[i].done ? 'bg-g text-white' : 'bg-white text-sub',
+            )}
+          >
+            {rows[i].done ? '✓' : x.n}
+          </i>
+          <b className="shrink-0">{x.t}</b>
+          <span className={cx('truncate', rows[i].done ? 'text-ink' : 'text-sub')}>{rows[i].v}</span>
+        </div>
+      ))}
+    </div>
   )
 }
 

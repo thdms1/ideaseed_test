@@ -5,6 +5,8 @@ import {
   IDEAS_START,
   SCENE,
   S2_SUMMARY,
+  PICK_WHY,
+  type TypeId,
   SCORES_START,
   type Card,
   type Idea,
@@ -48,7 +50,9 @@ export type S2Step = 'q' | 'follow' | 'q4' | 'wrap'
 export type Version = { v: string; name: string; why: string; date: string; card: Card }
 
 export type State = {
-  type: 'A' | 'B' | 'C' | 'D'
+  type: TypeId
+  /** D형 목적 (D_PURPOSES 인덱스) */
+  purpose: number
   /** 지금까지 가 본 가장 먼 단계 (0=S2 … 4=S6) */
   reached: number
   s2Step: S2Step
@@ -66,6 +70,8 @@ export type State = {
   ideas: Idea[]
   s3Answer: string
   scores: Score[][]
+  /** 비교·평가에서 직접 적는 선정 이유 */
+  pickWhy: string
   s5Idx: number
   s5Answers: Record<string, string>
   features: string[]
@@ -81,6 +87,7 @@ export type State = {
 
 export const initialState: State = {
   type: 'C',
+  purpose: 1,
   reached: 0,
   s2Step: 'q',
   s2Answer: '',
@@ -94,6 +101,7 @@ export const initialState: State = {
   ideas: IDEAS_START,
   s3Answer: '',
   scores: SCORES_START,
+  pickWhy: PICK_WHY,
   s5Idx: 1,
   s5Answers: {},
   features: [],

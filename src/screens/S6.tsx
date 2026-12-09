@@ -37,7 +37,7 @@ export function S6() {
 
   const save = () => {
     set({
-      versions: [{ v: 'v1.0', name: '첫 기획 카드', why: 'S6에서 처음 저장', date: dateOf(0), card: s.card }],
+      versions: [{ v: 'v1.0', name: '첫 기획 카드', why: '기획 카드에서 처음 저장', date: dateOf(0), card: s.card }],
       head: 0,
       screen: 'develop',
       work: null,
@@ -47,7 +47,7 @@ export function S6() {
   }
   const fill = () => {
     setTab(2)
-    const items = [!s.cause && '원인 가설 (S2)', !card.next && '다음 할 일'].filter(Boolean).join(' · ')
+    const items = [!s.cause && '원인 가설 (문제 정의)', !card.next && '다음 할 일'].filter(Boolean).join(' · ')
     toast(items ? `미확인 항목: ${items}` : '비어 있는 항목이 없어요')
   }
 
@@ -68,9 +68,9 @@ export function S6() {
       top={<TopSteps cur={4} />}
       foot={
         <Foot
-          prev="S5 구체화"
+          prev="구체화"
           onPrev={() => set({ screen: 's5' })}
-          center={`S6 기획 카드 · ${saved ? `현재 ${s.versions[s.head].v}` : tab === 3 ? '사고 기법 기록' : '초안'}`}
+          center={`기획 카드 · ${saved ? `현재 ${s.versions[s.head].v}` : tab === 3 ? '사고 기법 기록' : '초안'}`}
           next={saved ? '버전 기록 보기' : 'v1.0으로 저장'}
           onNext={saved ? () => set({ screen: 'history' }) : save}
         />
@@ -81,6 +81,14 @@ export function S6() {
           <span className={lab()}>기획 카드 · {saved ? s.versions[s.head].v : '초안'}</span>
           <h1 className={q('text-[30px]')}>{card.title}</h1>
           <span className="text-base text-sub">{card.oneLine}</span>
+        </div>
+        <div className="flex flex-wrap items-center gap-1.5 text-[13px]">
+          {[`생각 정리 · ${s.s2Sum.hmw.length > 22 ? s.s2Sum.hmw.slice(0, 22) + '…' : s.s2Sum.hmw}`, '직접 판단 · 5가지 기준으로 내가 고름', '결과물 · 기획 카드 16개 항목'].map((x, i) => (
+            <span key={x} className="contents">
+              <span className={chip('h-7 bg-gs text-mint-ink font-bold')}>✓ {x}</span>
+              {i < 2 && <span className="text-dim">›</span>}
+            </span>
+          ))}
         </div>
         <Tabs items={tabItems} value={tab} onChange={setTab} />
         <div key={tab} className="flex min-h-0 flex-1 animate-fade flex-col">
@@ -97,7 +105,7 @@ export function S6() {
       </section>
       <aside className={cx(CP, 'w-[300px]')}>
         <div className="flex items-center justify-between">
-          <span className={lab()}>STEP 6 · 기획 카드</span>
+          <span className={lab()}>기획 카드 · 결과물 완성</span>
           <Status>모든 단계 완료</Status>
         </div>
         <Bubble>
@@ -127,7 +135,7 @@ function TechTab() {
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-3.5">
       <div className={cx(CARD, 'flex items-center gap-4 px-[22px] py-4')}>
-        <span className={cx(lab(), 'w-[120px] shrink-0')}>15 적용 사고 기법</span>
+        <span className={cx(lab(), 'w-[120px] shrink-0')}>적용 사고 기법</span>
         <div className="flex flex-wrap gap-2">
           {techs.map((t) => (
             <span key={t} className={chip('h-[38px] text-[15px] font-bold bg-gs text-mint-ink')}>
@@ -137,7 +145,7 @@ function TechTab() {
         </div>
       </div>
       <table className={TABLE}>
-        <caption className={CAPTION}>16 기법 활용 내역</caption>
+        <caption className={CAPTION}>기법 활용 내역</caption>
         <thead>
           <tr>
             <th scope="col" className="w-[12%]">

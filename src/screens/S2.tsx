@@ -80,7 +80,7 @@ function S2Ask() {
   const step = s.s2Step
   const [tab, setTab] = useState(step === 'follow' ? 1 : 0)
   const [hint, setHint] = useState(false)
-  const [ans, setAns] = useState(step === 'q' ? S2_Q.answer : '')
+  const [ans, setAns] = useState(step === 'q' ? S2_Q.answer : step === 'follow' ? S2_FOLLOW.answer : S2_Q4.answer)
   const [modal, setModal] = useState(false)
   const done = (step !== 'q' ? 1 : 0) + (s.cause ? 1 : 0)
 
@@ -109,7 +109,7 @@ function S2Ask() {
           <Foot
             prev="유형 다시 고르기"
             onPrev={() => go('type')}
-            center={step === 'follow' ? 'S2 문제 정의 · 추가 질문 1 / 2' : `S2 문제 정의 · ${qq.label.split(' · ')[0]}`}
+            center={step === 'follow' ? '문제 정의 · 추가 질문 1 / 2' : `문제 정의 · ${qq.label.split(' · ')[0]}`}
             next="다음 단계"
             on={false}
             sub={`완료 기준 ${done} / 3`}
@@ -188,40 +188,40 @@ function ReturnModal({ onStay }: { onStay: () => void }) {
               복귀 제안
             </Tag>
             <h2 id="m1" className="m-0 text-[23px] font-extrabold tracking-[-0.4px]">
-              한 장면이 잘 안 떠오르면, S1에서 겪은 일부터 모아 볼까요?
+              한 장면이 잘 안 떠오르면, 관심 탐색에서 겪은 일부터 모아 볼까요?
             </h2>
           </div>
         </div>
         <p className="m-0 text-base leading-[1.65] text-sub">
-          최근 장면 질문을 한 번 더 했지만 아직 막연해요. S1 관심 탐색에서 겪은 일을 먼저 모으면 장면을 떠올리기 쉬워요.
+          최근 장면 질문을 한 번 더 했지만 아직 막연해요. 관심 있는 분야에서 겪은 일을 먼저 모으면 장면을 떠올리기 쉬워요.
         </p>
         <div className="flex flex-col gap-2.5 rounded-2xl bg-bg px-4 py-3.5">
-          <span className="text-sm font-bold">S1은 C형 경로에 없어서, 이동하면 경로에 추가돼요</span>
+          <span className="text-sm font-bold">관심 탐색은 지금 진행 순서에 없어서, 이동하면 맨 앞에 추가돼요</span>
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className={chip('h-[34px] text-sm border-[1.5px] border-dashed border-g bg-white font-bold text-mint-ink')}>+ S1 관심 탐색</span>
+            <span className={chip('h-[34px] text-sm border-[1.5px] border-dashed border-g bg-white font-bold text-mint-ink')}>+ 관심 탐색</span>
             {STEPS.map((st) => (
               <span key={st} className="contents">
                 <span aria-hidden className="text-dim">
                   ›
                 </span>
-                <span className={cx(chip(), 'font-bold')}>{st.split(' ')[0]}</span>
+                <span className={cx(chip(), 'font-bold')}>{st}</span>
               </span>
             ))}
           </div>
-          <span className="text-[13px] text-sub">지금까지 S2 답변은 그대로 남아요.</span>
+          <span className="text-[13px] text-sub">지금까지 적은 답변은 그대로 남아요.</span>
         </div>
         <div className="flex justify-end gap-2.5">
           <button className={ghost('h-[52px] px-[22px] text-[15px]')} onClick={onStay}>
-            S2에서 계속하기
+            여기서 계속하기
           </button>
           <button
             className={btn()}
             onClick={() => {
               set({ s1Added: true, s2Step: 'wrap' })
-              toast('경로에 S1을 추가했어요 · 데모에서는 S2 마무리로 이어가요')
+              toast('관심 탐색을 추가했어요 · 시연에서는 문제 정의 마무리로 이어가요')
             }}
           >
-            S1 추가하고 이동
+            관심 탐색 추가하고 이동
           </button>
         </div>
       </div>
@@ -252,10 +252,10 @@ function S2Wrap() {
       set({
         review:
           editing === 'who'
-            ? { reason: `S2에서 타깃을 ‘${v}’(으)로 고쳐서`, criterion: '사용자 필요성' }
-            : { reason: 'S2에서 우리의 질문을 고쳐서', criterion: '문제 명확성' },
+            ? { reason: `문제 정의에서 타깃을 ‘${v}’(으)로 고쳐서`, criterion: '사용자 필요성' }
+            : { reason: '문제 정의에서 우리의 질문을 고쳐서', criterion: '문제 명확성' },
       })
-      toast('S4 평가 1곳에 ‘재검토 필요’를 표시했어요')
+      toast('비교·평가 1곳에 ‘재검토 필요’를 표시했어요')
     } else if (changed) toast('고친 내용으로 다음 질문을 이어가요')
     setEditing(null)
   }
@@ -293,10 +293,10 @@ function S2Wrap() {
       top={<TopSteps cur={0} />}
       foot={
         <Foot
-          prev="S2 질문으로"
+          prev="질문으로 돌아가기"
           onPrev={() => set({ s2Step: 'q' })}
-          center="S2 문제 정의 · 마무리"
-          next="S3 아이디어 발산"
+          center="문제 정의 · 마무리"
+          next="아이디어 넓히기"
           on={ok}
           onNext={() => set({ screen: 's3', reached: Math.max(s.reached, 1) })}
           sub={ok ? undefined : '보완하기 또는 그래도 진행을 골라요'}
@@ -306,8 +306,8 @@ function S2Wrap() {
       <section className={cx(MAIN_COL, 'gap-4')}>
         <div className="flex items-end justify-between">
           <div className="flex flex-col gap-1.5">
-            <span className={lab(true)}>S2 마무리</span>
-            <h1 className={q()}>S2에서 정리한 내용이에요</h1>
+            <span className={lab(true)}>문제 정의 마무리 · 생각 정리 완료</span>
+            <h1 className={q()}>내 답변이 이렇게 정리됐어요</h1>
           </div>
           <span className="text-sm text-sub">틀린 곳은 눌러서 바로 고쳐요</span>
         </div>
@@ -330,7 +330,7 @@ function S2Wrap() {
           <div className="flex items-center justify-between gap-4 rounded-[20px] bg-lemon px-5 py-4">
             <div className="flex flex-col gap-1">
               <b className="text-base text-lemon-deep">부족한 항목 1개 · 원인 가설</b>
-              <span className="text-sm leading-normal text-lemon-deep">그래도 진행하면 ‘미확인’으로 남고, S6에서 한 번에 다시 알려 줘요.</span>
+              <span className="text-sm leading-normal text-lemon-deep">그래도 진행하면 ‘미확인’으로 남고, 기획 카드에서 한 번에 다시 알려 줘요.</span>
             </div>
             <div className="flex shrink-0 gap-2">
               <button className={ghost('h-12 px-[18px] text-[15px]')} onClick={() => set({ s2Step: 'follow' })}>
@@ -351,7 +351,7 @@ function S2Wrap() {
       </section>
       <aside className={cx(CP, 'w-80')}>
         <div className="flex items-center justify-between">
-          <span className={lab()}>STEP 2 · 마무리</span>
+          <span className={lab()}>문제 정의 · 마무리</span>
           <Status>{ok ? '다음 단계 준비 완료' : '정리 확인 중'}</Status>
         </div>
         <Bubble>잘 정리됐어요! 고칠 곳이 있으면 지금 고쳐 주세요. 다음 단계 질문은 고친 내용으로 이어가요.</Bubble>

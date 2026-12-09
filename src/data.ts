@@ -15,7 +15,28 @@ export const AV = 0.2
 export const MODAL = 0.26
 export const BIG = 0.46
 
-export const STEPS = ['S2 문제 정의', 'S3 발산', 'S4 평가', 'S5 구체화', 'S6 기획 카드']
+export const STEPS = ['문제 정의', '아이디어 넓히기', '비교·평가', '구체화', '기획 카드']
+
+// ---------- 유형별 진행 방식 (설계 자료 · 사용자 유형별 시작 경로) ----------
+export type TypeId = 'A' | 'B' | 'C' | 'D'
+export const TYPES: { id: TypeId; t: string; d: string }[] = [
+  { id: 'A', t: 'A. 무(無) 아이디어형', d: '아이디어도 해결할 문제도 아직 없어요' },
+  { id: 'B', t: 'B. 관심 분야형', d: '관심 있는 분야만 있어요' },
+  { id: 'C', t: 'C. 문제 보유형', d: '해결하고 싶은 문제가 있어요' },
+  { id: 'D', t: 'D. 아이디어 보유형', d: '아이디어가 이미 있어요 · 목적 1개 추가 선택' },
+]
+const FULL = ['관심 탐색', ...STEPS]
+export const TYPE_PATH: Record<Exclude<TypeId, 'D'>, { path: string[]; mode: string }> = {
+  A: { path: FULL, mode: '선택형 질문' },
+  B: { path: FULL, mode: '선택형 질문' },
+  C: { path: STEPS, mode: '문답형 질문' },
+}
+export const D_PURPOSES: { t: string; path: string[] }[] = [
+  { t: '문제 역도출', path: ['문제 정의', '(필요 시) 아이디어 넓히기 · 비교·평가', '구체화', '기획 카드'] },
+  { t: '개선·차별화', path: STEPS },
+  { t: '후보 비교·선정', path: ['비교·평가', '구체화', '기획 카드'] },
+  { t: '실현 가능성 검토', path: ['문제 정의(간이 확인)', '구체화', '기획 카드'] },
+]
 
 // ---------- S2 문제 정의 ----------
 export type Scene = { who: string; situation: string; task: string; pain: string }
@@ -33,6 +54,7 @@ export const S2_Q = {
   hint: '“언제, 어디서, 무엇을 하다가” 막혔는지 순서대로 적어 보세요.',
 }
 export const S2_FOLLOW = {
+  answer: '지도 앱은 거리만, 블로그는 후기만 보여 주고 영업시간은 또 따로 찾아야 해서, 정보가 앱마다 흩어져 있었어요.',
   quote: '거리랑 영업시간이 다 따로 나와서 비교가 안 됐어요.',
   text: '거리와 영업시간을 왜 한곳에서 볼 수 없었을까요?',
   hint: '앱이나 사이트마다 보여 주는 정보가 어떻게 달랐는지 떠올려 보세요.',
@@ -40,6 +62,7 @@ export const S2_FOLLOW = {
 export const S2_Q4 = {
   label: '질문 4 · 다른 장면',
   text: '비슷한 불편을 겪은 다른 장면이 있었나요?',
+  answer: '동아리 회식 장소를 고를 때도 가격, 위치, 예약 가능 여부를 앱마다 따로 찾아봐야 했어요.',
 }
 export const S2_SUMMARY = {
   scene: '여행지에서 숙소 근처 맛집을 비교하다 막힘',
@@ -54,7 +77,7 @@ export const IDEAS_START: Idea[] = [
   { title: '조건 한 장 비교표', desc: '거리·영업시간·후기를 한 표에', tag: '정보 합치기' },
   { title: '동선 기반 추천', desc: '동선에 맞는 장소만 남기기', tag: '과정 빼기' },
 ]
-export const IDEA_NEW: Idea = { title: '친구 투표 보드', desc: '각자 조건을 적고 투표', tag: '방금 추가' }
+export const IDEA_NEW: Idea = { title: '저장 장소 자동 정리', desc: '여기저기 저장한 장소를 동선별로 모아 주기', tag: '방금 추가' }
 export const S3_Q = {
   label: '질문 2 · 합치거나 빼 보기',
   text: '지금은 정보를 직접 비교하고 있어요. 하나를 빼거나 다른 것과 합친다면 어떻게 달라질까요?',
@@ -65,7 +88,7 @@ export const S3_Q = {
 // ---------- S4 평가 ----------
 export const CRITERIA = ['문제 명확성', '사용자 필요성', '차별성', '실현 가능성', '확장 가능성']
 export const CRITERIA_DESC: Record<string, string> = {
-  '문제 명확성': 'S2에서 정한 문제를 바로 겨냥하나요?',
+  '문제 명확성': '문제 정의에서 정한 질문을 바로 겨냥하나요?',
   '사용자 필요성': '타깃 사용자가 실제로 원할까요?',
   차별성: '지금 쓰는 방법과 무엇이 다른가요?',
   '실현 가능성': '지금 가진 시간·기술로 만들 수 있나요?',
@@ -76,10 +99,39 @@ export type Score = '' | '0' | '0.5' | '1'
 export const SCORES_START: Score[][] = [
   ['1', '1', '0.5'],
   ['0.5', '1', '0.5'],
-  ['0.5', '', ''],
-  ['', '', ''],
-  ['', '', ''],
+  ['0.5', '1', '0.5'],
+  ['1', '0.5', '1'],
+  ['0.5', '1', '0.5'],
 ]
+/** 기준을 누르면 토리가 쉽게 풀어 주는 설명 */
+export const CRITERIA_GUIDE: Record<string, { easy: string; ask: string; ex: string }> = {
+  '문제 명확성': {
+    easy: '이 아이디어가 내가 처음에 찾은 불편을 정말 풀어 주는지 보는 거예요.',
+    ask: '“이걸 쓰면 그 불편이 바로 줄어들까?”',
+    ex: '“비교가 안 된다”가 문제라면, 비교를 쉽게 해 주는 후보일수록 점수가 높아요.',
+  },
+  '사용자 필요성': {
+    easy: '내가 아니라 쓸 사람이 진짜 원할지 생각해 보는 거예요.',
+    ask: '“그 사람이 귀찮아도 이걸 열어 볼까?”',
+    ex: '여행 준비하는 대학생이 일부러 찾아 쓸 만큼 아쉬운 점을 풀어 주면 1점이에요.',
+  },
+  차별성: {
+    easy: '지금 쓰는 방법보다 뭐가 더 나은지 보는 거예요.',
+    ask: '“지도 앱으로도 되는 거 아니야?”',
+    ex: '지도 앱 저장 목록으로도 충분하다면 점수가 낮고, 거기서 못 하는 걸 해 주면 높아요.',
+  },
+  '실현 가능성': {
+    easy: '지금 가진 시간과 실력으로 만들 수 있는지 보는 거예요.',
+    ask: '“이번 학기 안에 우리 팀이 만들 수 있을까?”',
+    ex: '필요한 정보를 공개된 곳에서 가져올 수 있으면 점수가 높아요.',
+  },
+  '확장 가능성': {
+    easy: '처음 상황 말고 다른 곳에서도 쓸 수 있는지 보는 거예요.',
+    ask: '“여행 말고 다른 때도 쓸 수 있을까?”',
+    ex: '모임 장소나 데이트 코스 고르기에도 쓸 수 있다면 점수가 높아요.',
+  },
+}
+export const PICK_WHY = '동선에 맞는 곳만 남으니까 비교할 후보가 확 줄어서, 고르는 시간이 가장 많이 줄 것 같아요.'
 export const TORI_Q: Record<string, string> = {
   '문제 명확성': '세 후보 모두 “비교가 안 된다”는 문제를 직접 줄여 주나요?',
   '사용자 필요성': '친구와 여행 가는 대학생이 이걸 쓰려고 앱을 하나 더 열까요?',
@@ -96,7 +148,7 @@ export const S5_ITEMS: S5Item[] = [
     key: 'features',
     label: '핵심 기능 3개',
     q: '동선 기반 추천을 처음 쓰는 사람이 꼭 해야 하는 일 3가지는 무엇인가요?',
-    answer: '',
+    answer: '후보를 한 표로 비교하기',
   },
   {
     key: 'diff',
@@ -120,7 +172,7 @@ export const S5_ITEMS: S5Item[] = [
     key: 'next',
     label: '다음 할 일',
     q: '이번 주 안에 바로 해 볼 수 있는 일은 무엇인가요?',
-    answer: '',
+    answer: '이번 주말에 종이 비교표를 만들어 친구 두 팀에게 보여 주기',
   },
 ]
 export const FEATURES_START = ['숙소와 일정(동선) 입력하기', '동선 근처 후보를 조건으로 거르기']
@@ -210,26 +262,26 @@ export const CARD_BASE: Card = {
 
 /** TechniqueLog: 질문할 때는 숨기고, 카드 15·16에만 자동 기록 */
 export const TECH_LOG = [
-  { stage: 'S2', tech: '5 Whys', how: '“왜 한곳에서 볼 수 없었을까?” 2번', result: '정보가 앱마다 흩어져 있음' },
-  { stage: 'S2', tech: 'HMW', how: '불편을 “어떻게 하면…?” 질문으로', result: '우리의 질문 완성' },
-  { stage: 'S3', tech: 'SCAMPER', how: '합치기 · 빼기 관점으로 질문', result: '비교표 · 동선 추천' },
-  { stage: 'S3', tech: '역발상', how: '“혼자 말고 함께 고른다면?”', result: '친구 투표 보드' },
+  { stage: '문제 정의', tech: '5 Whys', how: '“왜 한곳에서 볼 수 없었을까?” 2번', result: '정보가 앱마다 흩어져 있음' },
+  { stage: '문제 정의', tech: 'HMW', how: '불편을 “어떻게 하면…?” 질문으로', result: '우리의 질문 완성' },
+  { stage: '아이디어 넓히기', tech: 'SCAMPER', how: '합치기 · 빼기 관점으로 질문', result: '비교표 · 동선 추천' },
+  { stage: '아이디어 넓히기', tech: '역발상', how: '“새로 찾지 말고 이미 저장한 곳에서 고른다면?”', result: '저장 장소 자동 정리' },
 ]
 
 // ---------- 아이디어 발전 (작업 사본) ----------
-export const DEVELOP_GOAL = '친구와 함께 정하는 과정 넣기'
+export const DEVELOP_GOAL = '미리 저장해 둔 장소까지 함께 비교하기'
 /** 꼬리질문 1에 답해서 이미 바뀐 항목 */
 export const DEVELOP_PRE: Partial<Card> = {
-  features: '동선 입력 · 후보 비교표 · 친구 투표',
-  diff: '동선 추천 + 일행 합의까지 한 곳에서',
+  features: '동선 입력 · 후보 비교표 · 저장 장소 불러오기',
+  diff: '동선 추천 + 내가 저장해 둔 장소까지 한 곳에서',
 }
 export const DEVELOP_Q = {
   label: '꼬리질문 2',
-  text: '친구들과 의견이 갈릴 때, 지금은 어떻게 정하나요?',
-  answer: '단톡방에서 투표하는데, 장소 링크가 흩어져서 다시 찾아야 해요.',
-  hint: '마지막으로 친구들과 장소를 정했던 때를 떠올려 보세요.',
+  text: '가고 싶은 장소를 발견하면, 지금은 어디에 모아 두나요?',
+  answer: '지도 앱 즐겨찾기, 인스타 저장, 메모장에 흩어져 있어서 막상 고를 때 다시 찾아야 해요.',
+  hint: '지난 여행 때 가고 싶던 곳을 어디에 저장했는지 떠올려 보세요.',
 }
 /** 꼬리질문 2에 답하면 바뀌는 항목 */
-export const DEVELOP_AFTER: Partial<Card> = { next: '투표 화면 종이 프로토타입 만들기' }
-export const COMMIT_NAME = '친구 투표 결합'
-export const COMMIT_WHY = '친구랑 정하는 시간이 더 오래 걸린다는 걸 알게 됨'
+export const DEVELOP_AFTER: Partial<Card> = { next: '저장 장소 불러오기 화면 종이 프로토타입 만들기' }
+export const COMMIT_NAME = '저장 장소 불러오기 결합'
+export const COMMIT_WHY = '고르는 것보다 저장한 곳을 다시 찾는 데 시간이 더 걸린다는 걸 알게 됨'

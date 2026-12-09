@@ -292,7 +292,7 @@ export function Commit() {
         </div>
         <label className="flex flex-col gap-2">
           <span className={lab()}>버전 이름 (선택)</span>
-          <input className={FIELD} value={name} onChange={(e) => setName(e.target.value)} placeholder="예: 친구 투표 결합" />
+          <input className={FIELD} value={name} onChange={(e) => setName(e.target.value)} placeholder="예: 저장 장소 불러오기 결합" />
         </label>
         <label className="flex flex-col gap-2">
           <span className={lab()}>바꾼 이유 (선택)</span>
@@ -474,8 +474,8 @@ export function Diff() {
   const nextV = nextVersion(s.versions[s.versions.length - 1].v, false)
   const labels = changed.map((k) => FIELD_LABEL[k])
   const summary =
-    changed.includes('features') && b.card.features.includes('친구 투표') && !a.card.features.includes('친구 투표')
-      ? '친구 투표를 합쳐 ‘함께 정하기’로 방향을 넓혔어요. 핵심 기능이 바뀌어 차별점도 함께 고쳐졌어요.'
+    changed.includes('features') && b.card.features.includes('저장 장소') && !a.card.features.includes('저장 장소')
+      ? '저장 장소 불러오기를 합쳐 ‘이미 모아 둔 곳까지 비교’로 범위를 넓혔어요. 핵심 기능이 바뀌어 차별점도 함께 고쳐졌어요.'
       : changed.length
         ? `${labels.join(', ')} 항목이 바뀌었어요.`
         : '두 버전의 내용이 같아요.'

@@ -34,7 +34,7 @@
 
   --animate-fade: fade 0.25s ease;
   --animate-toast: toast 2.6s ease forwards;
-  --animate-splash: splash 2.3s ease forwards;
+  --animate-splash: splash 3.4s ease forwards;
 
   @keyframes fade {
     from {

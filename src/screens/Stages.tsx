@@ -2,7 +2,10 @@ import { useState } from 'react'
 import {
   CRITERIA,
   CRITERIA_DESC,
+  CRITERIA_GUIDE,
   FEATURES_START,
+  FEATURE_3,
+  MODAL,
   HMW_FULL,
   IDEA_NEW,
   S2_SUMMARY,
@@ -19,6 +22,7 @@ import {
   AnsBar,
   CARD,
   CK,
+  Char,
   FX,
   FX_NUM,
   Foot,
@@ -26,6 +30,7 @@ import {
   HINT,
   KV,
   MAIN_COL,
+  SCRIM,
   Say,
   Side,
   TABLE,
@@ -38,7 +43,7 @@ import {
   q,
 } from '../ui'
 
-// 09 S3 아이디어 발산
+// 09 S3 아이디어 넓히기
 export function S3() {
   const { s, set, toast } = useApp()
   const [tab, setTab] = useState(0)
@@ -61,10 +66,10 @@ export function S3() {
       top={<TopSteps cur={1} />}
       foot={
         <Foot
-          prev="S2 문제 정의"
+          prev="문제 정의"
           onPrev={() => set({ screen: 's2', s2Step: 'wrap' })}
-          center="S3 아이디어 발산 · 질문 2"
-          next="S4 비교·평가"
+          center="아이디어 넓히기 · 질문 2"
+          next="비교·평가"
           on={enough}
           sub={enough ? undefined : '후보 3개부터 다음으로 가요'}
           onNext={() => set({ screen: 's4', reached: Math.max(s.reached, 2) })}
@@ -117,7 +122,7 @@ export function S3() {
         {tab === 0 ? (
           <>
             <div className="flex flex-col gap-2 border-b border-hair px-1 pt-2 pb-3.5">
-              <span className={lab()}>S2에서 정한 질문 (HMW)</span>
+              <span className={lab()}>문제 정의에서 정한 우리의 질문</span>
               <b className="text-lg leading-[1.55]">{hmw}</b>
             </div>
             <KV k="누가">{s.scene.who}</KV>
@@ -150,12 +155,14 @@ export function S4() {
     set({ scores: next })
     setFocus(CRITERIA[r])
   }
+  const [guide, setGuide] = useState<string | null>(null)
+  const totals = names.map((_, j) => total(s.scores, j))
+  let best = 1
+  totals.forEach((t, j) => {
+    if (t > totals[best]) best = j
+  })
   const pick = () => {
-    const totals = names.map((_, j) => total(s.scores, j))
-    let best = 1
-    totals.forEach((t, j) => {
-      if (t > totals[best]) best = j
-    })
+    if (!s.pickWhy.trim()) return toast('고른 이유를 한 줄 적어 주세요')
     set({ screen: 's5', reached: Math.max(s.reached, 3) })
     toast(`‘${s.ideas[best].title}’을(를) 골랐어요`)
   }
@@ -165,9 +172,9 @@ export function S4() {
       top={<TopSteps cur={2} />}
       foot={
         <Foot
-          prev="S3 아이디어 발산"
+          prev="아이디어 넓히기"
           onPrev={() => set({ screen: 's3' })}
-          center={`S4 비교·평가 · 후보 ${names.length}개`}
+          center={`비교·평가 · 후보 ${names.length}개`}
           next="후보 선정하기"
           onNext={pick}
         />
@@ -185,8 +192,12 @@ export function S4() {
           </div>
         )}
         <div className="flex items-end justify-between">
-          <h1 className={q()}>기준마다 직접 점수를 매겨 보세요</h1>
+          <h1 className={q('text-[25px]')}>기준마다 직접 점수를 매겨 보세요</h1>
           <span className="text-sm text-sub">0 · 0.5 · 1점</span>
+        </div>
+        <div className="-mt-1 flex items-center gap-2.5 rounded-2xl bg-gs px-3.5 py-2">
+          <Char c="TO" k={0.1} />
+          <span className="text-[15px] font-semibold text-mint-ink">기준이 궁금하다면 클릭해보세요! 토리가 쉽게 알려줄 거예요.</span>
         </div>
         <table className={TABLE}>
           <thead>
@@ -206,18 +217,24 @@ export function S4() {
               const rv = s.review?.criterion === c
               return (
                 <tr key={c} className={rv ? 'bg-lemon-s' : undefined}>
-                  <th
-                    scope="row"
-                    className="cursor-pointer"
-                    onClick={() => {
-                      setFocus(c)
-                      setTab(0)
-                    }}
-                  >
-                    {c} {rv && <Tag tone="lemon">재검토</Tag>}
+                  <th scope="row" className="py-2!">
+                    <button
+                      className="inline-flex items-center gap-1.5 rounded-lg border-0 bg-transparent px-1.5 py-1 text-[15px] font-bold text-ink hover:bg-gs"
+                      onClick={() => {
+                        setFocus(c)
+                        setTab(0)
+                        setGuide(c)
+                      }}
+                    >
+                      {c}
+                      <i className="flex h-[18px] w-[18px] items-center justify-center rounded-full bg-gs text-[11px] font-extrabold text-mint-ink not-italic">
+                        ?
+                      </i>
+                    </button>{' '}
+                    {rv && <Tag tone="lemon">재검토</Tag>}
                   </th>
                   {names.map((n, j) => (
-                    <td key={n}>
+                    <td key={n} className="py-2!">
                       <div role="radiogroup" aria-label={`${c} · ${n}`} className="inline-flex gap-0.5 rounded-full bg-mute p-[3px]">
                         {SC.map((v) => {
                           const on = s.scores[r][j] === v
@@ -247,11 +264,27 @@ export function S4() {
             <tr>
               <th scope="row">합계</th>
               {names.map((n, j) => (
-                <td key={n}>{total(s.scores, j).toFixed(1)} / 5</td>
+                <td key={n} className={cx('py-2.5!', j === best && 'text-g')}>
+                  {totals[j].toFixed(1)} / 5 {j === best && <Tag tone="mint">최고점</Tag>}
+                </td>
               ))}
             </tr>
           </tfoot>
         </table>
+        <div className={cx(CARD, 'flex items-center gap-4 px-5 py-3.5')}>
+          <div className="flex shrink-0 flex-col gap-0.5">
+            <span className={lab(true)}>내가 고른 아이디어</span>
+            <b className="text-[17px]">{s.ideas[best].title}</b>
+          </div>
+          <label className="flex flex-1 flex-col gap-1 border-l border-line pl-4 text-[13px] font-semibold text-sub">
+            고른 이유 · 직접 고칠 수 있어요
+            <input
+              value={s.pickWhy}
+              onChange={(e) => set({ pickWhy: e.target.value })}
+              className="h-7 border-0 bg-transparent p-0 text-[15px] font-medium text-ink outline-none"
+            />
+          </label>
+        </div>
       </section>
       <Side items={['토리의 질문', '점수 기준']} value={tab} onChange={setTab}>
         {tab === 0 ? (
@@ -260,12 +293,12 @@ export function S4() {
               <b className="mb-1 block text-[13px] text-mint-ink">{focus} · 확인 질문</b>
               {TORI_Q[focus]}
             </Say>
-            <span className="text-sm leading-[1.55] text-sub">점수는 내가 매겨요. 토리는 기준마다 놓친 점만 질문해요.</span>
+            <span className="text-sm leading-[1.55] text-sub">점수도 선택도 내가 해요. 토리는 기준마다 놓친 점만 질문해요.</span>
           </div>
         ) : (
           <>
             {CRITERIA.map((c) => (
-              <KV key={c} k={c}>
+              <KV key={c} k={c} onClick={() => setGuide(c)}>
                 <span className="text-[15px] font-medium">{CRITERIA_DESC[c]}</span>
               </KV>
             ))}
@@ -273,7 +306,51 @@ export function S4() {
           </>
         )}
       </Side>
+      {guide && <GuideModal c={guide} onClose={() => setGuide(null)} />}
     </Frame>
+  )
+}
+
+/** 평가 기준 안내: 토리가 쉬운 말로 설명하고, 닫으면 같은 평가 화면으로 돌아와요 */
+function GuideModal({ c, onClose }: { c: string; onClose: () => void }) {
+  const g = CRITERIA_GUIDE[c]
+  return (
+    <div className={SCRIM} onClick={onClose} onKeyDown={(e) => e.key === 'Escape' && onClose()}>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="guide-t"
+        onClick={(e) => e.stopPropagation()}
+        className={cx(CARD, 'flex w-[560px] animate-fade flex-col gap-4 px-8 py-7')}
+      >
+        <div className="flex items-end gap-4">
+          <Char c="TO" k={MODAL} />
+          <div className="flex flex-col gap-1.5 pb-1">
+            <Tag tone="mint" className="self-start">
+              토리의 기준 설명
+            </Tag>
+            <h2 id="guide-t" className="m-0 text-[23px] font-extrabold tracking-[-0.4px]">
+              ‘{c}’이(가) 뭐예요?
+            </h2>
+          </div>
+        </div>
+        <div className="rounded-[18px_18px_18px_6px] bg-gs px-[18px] py-4 text-base leading-[1.65]">
+          {g.easy}
+          <br />
+          스스로 이렇게 물어보세요. <b>{g.ask}</b>
+        </div>
+        <div className="flex flex-col gap-1 rounded-2xl bg-bg px-4 py-3">
+          <span className="text-[13px] font-bold text-sub">예를 들면</span>
+          <span className="text-[15px] leading-normal">{g.ex}</span>
+        </div>
+        <span className="text-[13px] text-sub">1점 = 그렇다 · 0.5점 = 조금 그렇다 · 0점 = 아니다</span>
+        <div className="flex justify-end">
+          <button autoFocus className={btn()} onClick={onClose}>
+            알겠어요, 평가로 돌아가기
+          </button>
+        </div>
+      </div>
+    </div>
   )
 }
 
@@ -285,7 +362,7 @@ export function S5() {
   const idx = s.s5Idx
   const item = S5_ITEMS[idx]
   const [ans, setAns] = useState(item?.answer ?? '')
-  const [f3, setF3] = useState('')
+  const [f3, setF3] = useState(FEATURE_3)
   const finished = idx >= S5_ITEMS.length
   const doneCount = Math.min(idx, S5_ITEMS.length)
 
@@ -315,10 +392,10 @@ export function S5() {
       top={<TopSteps cur={3} />}
       foot={
         <Foot
-          prev="S4 비교·평가"
+          prev="비교·평가"
           onPrev={() => set({ screen: 's4' })}
-          center={finished ? 'S5 구체화 · 모두 채움' : `S5 구체화 · 질문 ${idx + 1} / 6`}
-          next="S6 기획 카드"
+          center={finished ? '구체화 · 모두 채움' : `구체화 · 질문 ${idx + 1} / 6`}
+          next="기획 카드"
           on={finished}
           onNext={goS6}
           sub={`6개 중 ${doneCount}개 완료`}
@@ -329,7 +406,7 @@ export function S5() {
         {finished ? (
           <>
             <Say c="KO">다 채웠어요! 이제 기획 카드 한 장으로 정리해 볼게요.</Say>
-            <h1 className={q()}>S5에서 다듬은 내용이에요</h1>
+            <h1 className={q()}>내가 고른 아이디어를 이렇게 다듬었어요</h1>
             <div className={cx(CARD, 'animate-fade px-[22px] py-1.5')}>
               {S5_ITEMS.map((it) => {
                 const v = it.done ?? s.s5Answers[it.key]
@@ -411,11 +488,12 @@ export function S5() {
         {tab === 0 ? (
           <>
             <div className="flex flex-col gap-1.5 border-b border-hair px-1 pt-2 pb-3.5">
-              <span className={lab()}>S4에서 고른 아이디어</span>
+              <span className={lab()}>비교·평가에서 내가 고른 아이디어</span>
               <b className="text-lg">동선 기반 추천</b>
               <span className="text-[15px] text-sub">동선에 맞는 장소만 남기기</span>
             </div>
             <KV k="평가 합계">{total(s.scores, 1).toFixed(1)} / 5</KV>
+            <KV k="고른 이유">{s.pickWhy || '—'}</KV>
             <KV k="우리의 질문">{s.s2Sum.hmw}</KV>
           </>
         ) : (
