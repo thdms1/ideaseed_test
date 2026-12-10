@@ -2,35 +2,37 @@
 
 /* 최종본 시안의 색·폰트·그림자·움직임 (Tailwind 테마 토큰) */
 @theme {
-  --color-g: #0c8c61;
-  --color-gs: #e8f5ee;
-  --color-gs2: #f3faf6;
-  --color-g-line: #cdebdc;
-  --color-mint-ink: #0a6b4b;
-  --color-ink: #111816;
-  --color-sub: #4b5652;
-  --color-line: #e5e9e7;
-  --color-hair: #eef1ef;
-  --color-bd: #dce1de;
-  --color-bg: #f6f7f6;
-  --color-mute: #f1f3f2;
-  --color-dim: #9aa49f;
-  --color-pend: #6b7571;
-  --color-strike: #7c8682;
-  --color-off: #c9d3ce;
-  --color-lemon: #fff1b8;
-  --color-lemon-s: #fff8d9;
-  --color-lemon-ink: #7a5c00;
-  --color-lemon-deep: #5c4500;
-  --color-red-s: #fdecec;
-  --color-red-ink: #b42318;
+  /* v5 시안 색 (v1 처음 색상: 짙은 초록 · 올리브 · 미색 바탕) */
+  --color-g: #1f3a2c;
+  --color-olive: #5c8a4a;
+  --color-gs: #e4efdf;
+  --color-gs2: #eef6ea;
+  --color-g-line: #b9d3ae;
+  --color-mint-ink: #2f5a25;
+  --color-ink: #1f3a2c;
+  --color-sub: #4e5a52;
+  --color-line: #e1e5dc;
+  --color-hair: #e9ece3;
+  --color-bd: #d9ded3;
+  --color-bg: #f2f3ee;
+  --color-mute: #f2f3ee;
+  --color-dim: #8a958c;
+  --color-pend: #6a746c;
+  --color-strike: #6a746c;
+  --color-off: #c9cfc4;
+  --color-lemon: #f8ecd6;
+  --color-lemon-s: #fbf6ee;
+  --color-lemon-ink: #7a5112;
+  --color-lemon-deep: #5e3e0c;
+  --color-red-s: #f6e7e3;
+  --color-red-ink: #8a3b2e;
 
   --font-sans: 'Noto Sans KR', sans-serif;
   --font-outfit: 'Outfit', sans-serif;
 
-  --shadow-card: 0 1px 2px rgba(17, 24, 22, 0.05), 0 8px 24px rgba(17, 24, 22, 0.05);
-  --shadow-tab: 0 1px 3px rgba(17, 24, 22, 0.14);
-  --shadow-stage: 0 10px 40px rgba(17, 24, 22, 0.12);
+  --shadow-card: 0 1px 2px rgba(31, 58, 44, 0.05), 0 8px 24px rgba(31, 58, 44, 0.05);
+  --shadow-tab: 0 1px 3px rgba(31, 58, 44, 0.14);
+  --shadow-stage: 0 10px 40px rgba(31, 58, 44, 0.12);
 
   --animate-fade: fade 0.25s ease;
   --animate-toast: toast 2.6s ease forwards;

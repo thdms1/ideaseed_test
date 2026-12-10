@@ -10,7 +10,7 @@ export const btn = (size = 'h-[52px] px-7 text-base') =>
   cx('rounded-full border-0 bg-g font-bold text-white transition hover:brightness-110 disabled:bg-off disabled:hover:brightness-100', size)
 export const ghost = (size = 'h-11 px-[18px] text-[15px]') =>
   cx('rounded-full border border-bd bg-white font-semibold text-ink transition hover:bg-mute disabled:text-dim disabled:hover:bg-white', size)
-export const lab = (green = false) => cx('text-[13px] font-bold', green ? 'text-g' : 'text-sub')
+export const lab = (green = false) => cx('text-[13px] font-bold', green ? 'text-mint-ink' : 'text-sub')
 export const q = (size = 'text-[27px]') => cx('m-0 leading-[1.45] font-extrabold tracking-[-0.6px]', size)
 export const pill = (color = 'bg-mute text-ink', h = 'h-[30px]') =>
   cx('inline-flex items-center gap-[7px] rounded-full px-3 text-[13px] font-bold', h, color)
@@ -24,13 +24,13 @@ export const GS = 'absolute -bottom-1 left-1/2 h-[18px] w-40 -translate-x-1/2 ro
 export const MAIN_COL = 'flex min-w-0 flex-1 flex-col'
 export const HINT = 'animate-fade rounded-[14px] bg-lemon-s px-3.5 py-2.5 text-sm leading-normal text-lemon-deep'
 export const SCRIM = 'absolute inset-0 z-10 flex items-center justify-center bg-[rgba(17,24,22,.45)]'
-export const FIELD = 'h-[46px] rounded-xl border border-bd px-3.5 text-base outline-none focus:border-g'
+export const FIELD = 'h-[46px] rounded-xl border border-bd px-3.5 text-base outline-none focus:border-olive'
 export const ANS = cx(CARD, 'flex flex-col gap-3.5 px-[22px] py-5')
 export const ANS_LABEL = 'flex flex-col gap-2 text-sm font-semibold text-sub'
 export const ANS_TEXT = 'resize-none border-0 bg-transparent p-0 text-[17px] leading-[1.6] text-ink outline-none'
 export const RW = 'grid grid-cols-[150px_1fr] items-baseline gap-4 border-b border-hair px-1 py-3.5 last:border-b-0'
 export const FX = 'flex h-[52px] items-center gap-3 rounded-[14px] px-4 text-[17px]'
-export const FX_NUM = 'w-4 font-outfit font-bold text-g not-italic'
+export const FX_NUM = 'w-4 font-outfit font-bold text-mint-ink not-italic'
 export const TABLE = cx(
   'w-full border-separate border-spacing-0 overflow-clip rounded-[22px] bg-white text-[15px] leading-normal shadow-card',
   '[&_td]:border-b [&_td]:border-line [&_td]:px-4 [&_td]:py-3 [&_td]:text-left [&_td]:align-middle',
@@ -121,14 +121,14 @@ export function TopSteps({ cur }: { cur: number }) {
     else set({ screen: STAGE_SCREEN[i] })
   }
   const stepCls = 'group relative flex flex-1 flex-col gap-[7px] rounded border-0 bg-transparent p-0 text-left text-[13px]'
-  const doneCls = 'text-ink hover:outline-2 hover:outline-offset-[6px] hover:outline-g'
+  const doneCls = 'text-ink hover:outline-2 hover:outline-offset-[6px] hover:outline-olive'
   return (
     <header className={TOP}>
       <span className={LOGO}>IDEA SEED</span>
       <nav aria-label="진행 단계 · 지난 단계를 누르면 돌아가요" className="mx-auto flex max-w-[600px] flex-1 gap-1.5">
         {s.s1Added && (
           <button className={cx(stepCls, doneCls, 'flex-[0.6]')} onClick={() => toast('관심 탐색은 이번 시연에 없어요')}>
-            <i className="block h-1 w-full rounded-[9px] bg-[repeating-linear-gradient(90deg,#0C8C61_0_4px,transparent_4px_7px)]" />
+            <i className="block h-1 w-full rounded-[9px] bg-[repeating-linear-gradient(90deg,#5C8A4A_0_4px,transparent_4px_7px)]" />
             + 관심 탐색
           </button>
         )}
@@ -227,7 +227,7 @@ export function Tabs({
   return (
     <div
       role="tablist"
-      className={cx('flex gap-1 rounded-full bg-mute p-1 [&_em]:ml-1 [&_em]:font-outfit [&_em]:text-g [&_em]:not-italic', className)}
+      className={cx('flex gap-1 rounded-full bg-mute p-1 [&_em]:ml-1 [&_em]:font-outfit [&_em]:text-mint-ink [&_em]:not-italic', className)}
     >
       {items.map((t, i) => (
         <button
@@ -339,7 +339,7 @@ export function CK({ state, t, v }: { state?: 'ok' | 'now' | ''; t: string; v?: 
       <i
         className={cx(
           'flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-extrabold not-italic',
-          state === 'ok' ? 'bg-g text-white' : state === 'now' ? 'border-2 border-g bg-white text-g' : 'bg-mute text-sub',
+          state === 'ok' ? 'bg-g text-white' : state === 'now' ? 'border-2 border-olive bg-white text-mint-ink' : 'bg-mute text-sub',
         )}
       >
         {mark}

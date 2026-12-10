@@ -31,7 +31,7 @@ function Stage() {
   const { s } = useApp()
   const k = useFitScale()
   return (
-    <div className="fixed inset-0 flex items-center justify-center overflow-hidden bg-[#DFE5E2]">
+    <div className="fixed inset-0 flex items-center justify-center overflow-hidden bg-[#E3E6DE]">
       <div
         className="relative flex h-[800px] w-[1280px] shrink-0 origin-center flex-col overflow-hidden bg-bg font-sans break-keep text-ink shadow-stage"
         style={{ transform: `scale(${k})` }}

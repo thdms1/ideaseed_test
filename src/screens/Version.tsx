@@ -231,7 +231,7 @@ export function Commit() {
       <label
         className={cx(
           'flex flex-1 cursor-pointer flex-col gap-1 rounded-2xl border-2 px-4 py-3.5',
-          on ? 'border-g bg-gs2' : 'border-line bg-white',
+          on ? 'border-olive bg-gs2' : 'border-line bg-white',
         )}
       >
         <input type="radio" name="ver" checked={on} onChange={() => setMajor(isM)} className="sr-only" />
@@ -297,7 +297,7 @@ export function Commit() {
         <label className="flex flex-col gap-2">
           <span className={lab()}>바꾼 이유 (선택)</span>
           <textarea
-            className="h-[84px] resize-none rounded-xl border border-bd px-3.5 py-3 text-base leading-normal outline-none focus:border-g"
+            className="h-[84px] resize-none rounded-xl border border-bd px-3.5 py-3 text-base leading-normal outline-none focus:border-olive"
             value={why}
             onChange={(e) => setWhy(e.target.value)}
           />
@@ -371,7 +371,7 @@ export function History() {
                   <span
                     className={cx(
                       'mt-5 h-[18px] w-[18px] shrink-0 rounded-full',
-                      isCur ? 'bg-g shadow-[0_0_0_5px_#E8F5EE]' : 'border-[3px] border-g bg-white',
+                      isCur ? 'bg-g shadow-[0_0_0_5px_#E4EFDF]' : 'border-[3px] border-olive bg-white',
                     )}
                   />
                   {!last && <span className="mt-0.5 w-[3px] flex-1 bg-g-line" />}
@@ -382,7 +382,7 @@ export function History() {
                     aria-label={`${v.v} 비교에 선택`}
                     checked={s.compare.includes(v.i)}
                     onChange={() => toggle(v.i)}
-                    className="h-5 w-5 cursor-pointer accent-g"
+                    className="h-5 w-5 cursor-pointer accent-olive"
                   />
                   <div className="flex flex-1 flex-col gap-1">
                     <div className="flex items-center gap-2.5">
@@ -533,7 +533,7 @@ export function Diff() {
                   <th scope="row">{FIELD_LABEL[k]}</th>
                   <td>{tagOf(o, n)}</td>
                   <td className={o ? undefined : 'text-strike'}>{td ? td.old : o ? <s className="text-strike">{o}</s> : '비어 있음'}</td>
-                  <td className={n ? 'bg-gs2' : 'bg-[#FDF5F5] text-strike'}>{td ? td.neu : n || '비어 있음'}</td>
+                  <td className={n ? 'bg-gs2' : 'bg-[#F6E7E3] text-strike'}>{td ? td.neu : n || '비어 있음'}</td>
                 </tr>
               )
             })}

@@ -19,10 +19,10 @@ export function Splash() {
     ['HO', -44],
   ]
   return (
-    <div onClick={() => go('onboarding')} className="relative flex flex-1 cursor-pointer flex-col items-center bg-[#EAF6EF]">
+    <div onClick={() => go('onboarding')} className="relative flex flex-1 cursor-pointer flex-col items-center bg-[#F2F3EE]">
       <div className="relative z-[1] mt-[130px] flex flex-col items-center gap-3.5">
         <span className="font-outfit text-[56px] font-bold tracking-[8px]">IDEA SEED</span>
-        <span className="text-xl font-medium text-[#2F3A36]">씨앗 하나에서 기획 카드까지, 질문으로 함께 키워요</span>
+        <span className="text-xl font-medium text-[#33403A]">씨앗 하나에서 기획 카드까지, 질문으로 함께 키워요</span>
         <span aria-hidden className="mt-5 h-1 w-[140px] overflow-hidden rounded-[9px] bg-g-line">
           <span className="block h-1 w-0 animate-splash rounded-[9px] bg-g" />
         </span>
@@ -100,9 +100,9 @@ export function Onboarding() {
           이전
         </button>
         <div aria-hidden className="flex gap-2">
-          <span className={dot('bg-[#CFD6D2]')} />
+          <span className={dot('bg-[#C9CFC4]')} />
           <span className="h-2 w-7 rounded-[9px] bg-g" />
-          <span className={dot('bg-[#CFD6D2]')} />
+          <span className={dot('bg-[#C9CFC4]')} />
         </div>
         <button className={btn()} onClick={() => go('home')}>
           다음
@@ -132,9 +132,9 @@ function ValuePreview({ i }: { i: number }) {
           <div key={n as string} className="flex items-center gap-2">
             <span className={cx('w-[92px] shrink-0 truncate', on ? 'font-bold' : 'text-sub')}>{n}</span>
             <i className="h-1.5 flex-1 rounded-full bg-line">
-              <i className={cx('block h-1.5 rounded-full', on ? 'bg-g' : 'bg-[#B9C3BE]')} style={{ width: `${w}%` }} />
+              <i className={cx('block h-1.5 rounded-full', on ? 'bg-g' : 'bg-[#B7BEB3]')} style={{ width: `${w}%` }} />
             </i>
-            <b className={cx('w-7 text-right font-outfit', on ? 'text-g' : 'text-sub')}>{sc}</b>
+            <b className={cx('w-7 text-right font-outfit', on ? 'text-mint-ink' : 'text-sub')}>{sc}</b>
           </div>
         ))}
       </div>
@@ -167,7 +167,7 @@ export function Home() {
             <h1 className="m-0 text-[38px] leading-[1.32] font-extrabold tracking-[-1px]">
               답을 받지 말고,
               <br />
-              질문으로 <span className="text-g">내 아이디어</span>를 키워 보세요
+              질문으로 <span className="text-mint-ink">내 아이디어</span>를 키워 보세요
             </h1>
             <p className="m-0 max-w-[520px] text-base leading-[1.7] text-sub">
               내 생각을 정리하고, 기준에 따라 직접 고르고, 기획 카드 한 장으로 완성해요. AI는 답 대신 질문으로 옆에서 도와요.
@@ -206,7 +206,7 @@ export function Home() {
               </div>
               <ValuePreview i={i} />
               {i < 2 && (
-                <span aria-hidden className="absolute top-1/2 -right-[13px] z-[1] -translate-y-1/2 font-bold text-g">
+                <span aria-hidden className="absolute top-1/2 -right-[13px] z-[1] -translate-y-1/2 font-bold text-mint-ink">
                   ›
                 </span>
               )}
@@ -265,7 +265,7 @@ export function TypeSelect() {
                   aria-pressed={sel}
                   className={cx(
                     'flex flex-col gap-1.5 rounded-[22px] border-2 bg-white px-6 py-[18px] text-left text-ink',
-                    sel ? 'border-g' : 'border-transparent shadow-card',
+                    sel ? 'border-olive' : 'border-transparent shadow-card',
                   )}
                 >
                   <span className="flex w-full items-center justify-between">
@@ -291,7 +291,7 @@ export function TypeSelect() {
                     aria-pressed={s.purpose === i}
                     onClick={() => set({ purpose: i })}
                     className={chip(
-                      cx('h-[34px] border text-sm font-bold', s.purpose === i ? 'border-g bg-gs text-mint-ink' : 'border-bd bg-white text-sub hover:bg-mute'),
+                      cx('h-[34px] border text-sm font-bold', s.purpose === i ? 'border-olive bg-gs text-mint-ink' : 'border-bd bg-white text-sub hover:bg-mute'),
                     )}
                   >
                     {p.t}

@@ -198,7 +198,7 @@ function ReturnModal({ onStay }: { onStay: () => void }) {
         <div className="flex flex-col gap-2.5 rounded-2xl bg-bg px-4 py-3.5">
           <span className="text-sm font-bold">관심 탐색은 지금 진행 순서에 없어서, 이동하면 맨 앞에 추가돼요</span>
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className={chip('h-[34px] text-sm border-[1.5px] border-dashed border-g bg-white font-bold text-mint-ink')}>+ 관심 탐색</span>
+            <span className={chip('h-[34px] text-sm border-[1.5px] border-dashed border-olive bg-white font-bold text-mint-ink')}>+ 관심 탐색</span>
             {STEPS.map((st) => (
               <span key={st} className="contents">
                 <span aria-hidden className="text-dim">
@@ -272,7 +272,7 @@ function S2Wrap() {
             autoFocus
             onChange={(e) => setDraft(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && save()}
-            className="h-11 flex-1 rounded-xl border-[1.5px] border-g bg-white px-3.5 text-base outline-none"
+            className="h-11 flex-1 rounded-xl border-[1.5px] border-olive bg-white px-3.5 text-base outline-none"
           />
           <button className={ghost()} onClick={() => setEditing(null)}>
             취소

@@ -100,7 +100,7 @@ export function S3() {
         </div>
         {hint && <div className={HINT}>힌트 · {S3_Q.hint}</div>}
         <b className="mt-0.5 text-[17px]">
-          아이디어 후보 <span className="text-g">{s.ideas.length}</span>
+          아이디어 후보 <span className="text-mint-ink">{s.ideas.length}</span>
         </b>
         <div className="grid grid-cols-3 gap-3">
           {s.ideas.map((c) => {
@@ -108,7 +108,7 @@ export function S3() {
             return (
               <div
                 key={c.title}
-                className={cx(CARD, 'flex flex-col gap-1.5 border-2 px-[18px] py-4', isNew ? 'animate-fade border-g' : 'border-transparent')}
+                className={cx(CARD, 'flex flex-col gap-1.5 border-2 px-[18px] py-4', isNew ? 'animate-fade border-olive' : 'border-transparent')}
               >
                 <span className={lab(isNew)}>{c.tag}</span>
                 <b className="text-[17px]">{c.title}</b>
@@ -246,7 +246,7 @@ export function S4() {
                               onClick={() => setScore(r, j, v)}
                               className={cx(
                                 'flex h-8 w-11 items-center justify-center rounded-full border-0 text-sm',
-                                on ? 'bg-g font-bold text-white' : 'bg-transparent text-sub hover:bg-[#E3E8E5]',
+                                on ? 'bg-g font-bold text-white' : 'bg-transparent text-sub hover:bg-[#E9ECE3]',
                               )}
                             >
                               {v}
@@ -264,7 +264,7 @@ export function S4() {
             <tr>
               <th scope="row">합계</th>
               {names.map((n, j) => (
-                <td key={n} className={cx('py-2.5!', j === best && 'text-g')}>
+                <td key={n} className={cx('py-2.5!', j === best && 'text-mint-ink')}>
                   {totals[j].toFixed(1)} / 5 {j === best && <Tag tone="mint">최고점</Tag>}
                 </td>
               ))}
@@ -443,7 +443,7 @@ export function S5() {
                       {f}
                     </div>
                   ))}
-                  <div className={cx(FX, 'border-[1.5px] border-dashed border-[#AEB7B2] bg-white')}>
+                  <div className={cx(FX, 'border-[1.5px] border-dashed border-[#B7BEB3] bg-white')}>
                     <i className={FX_NUM}>3</i>
                     <input
                       aria-label="세 번째 기능"
